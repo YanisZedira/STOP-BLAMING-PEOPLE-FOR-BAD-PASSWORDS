@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stop Blaming People for Bad Passwords — Cours + Flashcards</title>
+<meta name="description" content="Fiche de révision complète (Cybersecurity) + Flashcards interactives." />
+<style>
+  :root{
+    --bg:#0b1020;
+    --surface:#0f172a;
+    --panel:#111b33;
+    --text:#e6eaf2;
+    --muted:#a3adc2;
+    --link:#7aa2ff;
+    --accent:#38bdf8;
+    --accent-2:#2dd4bf;
+    --warn:#fbbf24;
+    --ok:#34d399;
+    --danger:#fb7185;
+    --chip:#17233e;
+    --border:#1d2a44;
+    --shadow: 0 10px 28px rgba(0,0,0,.35);
+    --radius:16px; --r-sm:12px;
+  }
+  [data-theme="light"]{
+    --bg:#f7fafc;
+    --surface:#ffffff;
+    --panel:#ffffff;
+    --text:#0f172a;
+    --muted:#475569;
+    --link:#2563eb;
+    --accent:#0ea5e9;
+    --accent-2:#14b8a6;
+    --warn:#f59e0b;
+    --ok:#22c55e;
+    --danger:#f43f5e;
+    --chip:#e2e8f0;
+    --border:#e5e7eb;
+    --shadow: 0 10px 28px rgba(15, 23, 42, .08);
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0; background:var(--bg); color:var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial;}
+  a{color:var(--link); text-decoration:none}
+  .container{max-width:1180px; margin:28px auto 100px; padding:0 18px}
+
+  header.hero{
+    background:linear-gradient(140deg, rgba(251,191,36,.15), rgba(56,189,248,.1));
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:var(--shadow);
+  }
+
+  .callout.danger {
+    border-left-color: var(--danger);
+    background: linear-gradient(90deg, rgba(251, 113, 133, 0.14), transparent);
+  }
+
+  .hero h1{margin:0 0 6px; font-size: clamp(22px, 4vw, 34px)}
+  .hero .sub{margin:0; color:var(--muted)}
+  .toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+  .btn{
+    appearance:none; border:1px solid var(--border); background:var(--surface);
+    color:var(--text); padding:10px 14px; border-radius:12px; cursor:pointer;
+    font-weight:700; box-shadow:var(--shadow); transition:.18s transform, .18s box-shadow, .18s background;
+    user-select:none;
+  }
+  .btn:hover{transform: translateY(-1px)}
+  .btn:active{transform: translateY(0)}
+  .btn.primary{background:var(--link); color:#fff; border-color:transparent}
+  .btn.success{background:var(--ok); color:#00140a; border-color:transparent}
+  .btn.warn{background:var(--warn); color:#1b1200; border-color:transparent}
+  .btn.danger-btn{background:var(--danger); color:#fff; border-color:transparent}
+  .btn.ghost{background:transparent}
+
+  .grid{display:grid; grid-template-columns: 1fr; gap:22px; margin-top:22px}
+  @media (min-width: 1000px){ .grid{ grid-template-columns: 440px 1fr } }
+
+  .fc-panel{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:16px; position:sticky; top:14px; align-self:start;
+  }
+  .fc-header{display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap;}
+  .fc-title{margin:0; font-size:20px}
+  .meta{color:var(--muted); font-size:13px; margin-bottom:8px;}
+  .progress{
+    height:10px; border-radius:999px; background:rgba(122,162,255,.18); overflow:hidden; border:1px solid var(--border)
+  }
+  .progress > i{display:block; height:100%; width:0%; background:linear-gradient(90deg, var(--accent), var(--accent-2)); transition:.25s width}
+  .score{display:flex; gap:8px; align-items:center; margin:10px 0 6px; flex-wrap:wrap;}
+  .score .pill{background:var(--chip); color:var(--muted); border:1px solid var(--border);
+    border-radius:999px; padding:6px 12px; font-weight:700; font-size:12px}
+  .score .pill.good{background:rgba(52,211,153,.2); color:var(--ok); border-color:var(--ok)}
+  .score .pill.bad{background:rgba(251,113,133,.2); color:var(--danger); border-color:var(--danger)}
+  .fc-controls{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 12px}
+  
+  /* ===== FLASHCARD STYLES ===== */
+  .fc-cardwrap{
+    margin-top:12px;
+    min-height: 260px;
+  }
+  
+  .flashcard{
+    position: relative;
+    width: 100%;
+    min-height: 260px;
+    cursor: pointer;
+    border-radius: 16px;
+    border: 2px solid var(--border);
+    background: linear-gradient(135deg, rgba(251,191,36,.08), rgba(56,189,248,.08));
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  
+  .fc-face{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+  
+  .fc-front{
+    background: linear-gradient(135deg, rgba(251,191,36,.1), rgba(56,189,248,.05));
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .fc-back{
+    background: linear-gradient(135deg, rgba(45,212,191,.1), rgba(122,162,255,.05));
+    opacity: 0;
+    visibility: hidden;
+  }
+  
+  .flashcard.flipped .fc-front{
+    opacity: 0;
+    visibility: hidden;
+  }
+  
+  .flashcard.flipped .fc-back{
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .fc-label{
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--warn);
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    background: rgba(251,191,36,.15);
+    border-radius: 20px;
+  }
+  
+  .fc-back .fc-label{
+    color: var(--accent-2);
+    background: rgba(45,212,191,.15);
+  }
+  
+  .fc-q{
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--text);
+    max-width: 100%;
+  }
+  
+  .fc-a{
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.6;
+    white-space: pre-line;
+    max-width: 100%;
+    overflow-y: auto;
+    max-height: 180px;
+  }
+  
+  .fc-hint{
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 16px;
+    padding: 6px 12px;
+    background: rgba(163,173,194,.1);
+    border-radius: 8px;
+  }
+
+  /* Boutons J'ai su / Je n'ai pas su */
+  .fc-result-btns{
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    justify-content: center;
+  }
+  .fc-result-btns .btn{
+    flex: 1;
+    padding: 14px 20px;
+    font-size: 15px;
+  }
+  
+  .btn.icon{display:inline-flex; align-items:center; justify-content:center; gap:6px; font-size:14px;}
+  .caps{font-variant: all-small-caps; letter-spacing:.4px}
+  .key{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--chip);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .card{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    padding:22px; box-shadow:var(--shadow); position:relative;
+  }
+  .card h2{margin-top:0; font-size: clamp(20px, 3vw, 28px)}
+  .card h3{color:var(--accent); margin-top: 1.5rem}
+  .copybar{position:absolute; top:12px; right:12px; display:flex; gap:8px}
+  .callout{border-left:6px solid var(--accent); background:linear-gradient(90deg, rgba(56,189,248,.14), transparent);
+    padding:12px 14px; border-radius: var(--r-sm); margin:12px 0}
+  .callout.ex{border-left-color:var(--accent-2); background:linear-gradient(90deg, rgba(45,212,191,.14), transparent)}
+  .callout.points{border-left-color:#a78bfa; background:linear-gradient(90deg, rgba(167,139,250,.14), transparent)}
+  .callout.warn-box{border-left-color:var(--warn); background:linear-gradient(90deg, rgba(251,191,36,.14), transparent)}
+  mark{background:linear-gradient(180deg, rgba(250,204,21,.36), rgba(250,204,21,.18)); border-radius:4px; padding:0 .2em}
+  ul{margin-top:6px}
+  .toc{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+  .toc a{padding:8px 10px; border:1px solid var(--border); border-radius:12px; background:var(--surface); color:var(--link); font-weight:700; font-size:14px;}
+  .muted{color:var(--muted)}
+
+  @media print{
+    .fc-panel, .toolbar, .copybar, .toc{display:none !important}
+    .grid{grid-template-columns: 1fr}
+    body{background:#fff; color:#000}
+    .card{break-inside: avoid; border-color:#ddd; box-shadow:none}
+  }
+</style>
+</head>
+<body data-theme="dark">
+<div class="container">
+  <header class="hero">
+    <h1>🔐 STOP BLAMING PEOPLE FOR BAD PASSWORDS</h1>
+    <p class="sub">🧩 THEME: CYBERSECURITY & DIGITAL DESIGN | Level B2-C1 — Fiche complète + Flashcards</p>
+    <div class="toolbar">
+      <button class="btn" id="toggleTheme">🌗 Mode clair/sombre</button>
+      <button class="btn warn" id="btnPrint">🖨️ Imprimer / PDF</button>
+      <button class="btn ghost" id="btnScrollFC">🃏 Aller aux flashcards</button>
+    </div>
+  </header>
+
+  <div class="grid" id="grid">
+    <!-- ============ FLASHCARDS ============ -->
+    <aside class="fc-panel" id="flashcards">
+      <div class="fc-header">
+        <h2 class="fc-title">Flashcards <span class="caps" style="color:var(--muted)">Passwords</span></h2>
+      </div>
+      <p class="meta">Raccourcis : <span class="key">Espace</span> retourner · <span class="key">←</span> <span class="key">→</span> naviguer</p>
+
+      <div class="score">
+        <span class="pill">Carte <b id="fcIndex">1</b> / <b id="fcTotal">-</b></span>
+        <span class="pill good">✅ <b id="fcGood">0</b></span>
+        <span class="pill bad">❌ <b id="fcBad">0</b></span>
+      </div>
+      <div class="progress"><i id="fcBar"></i></div>
+
+      <div class="fc-controls">
+        <button class="btn icon" id="btnPrev">⬅️ Préc.</button>
+        <button class="btn icon primary" id="btnFlip">🔄 Retourner</button>
+        <button class="btn icon" id="btnNext">Suiv. ➡️</button>
+      </div>
+      <div class="fc-controls">
+        <button class="btn icon" id="btnShuffle">🎲 Mélanger</button>
+        <button class="btn icon" id="btnReset">🔁 Reset</button>
+        <button class="btn icon" id="btnSpeak">🔊 Écouter</button>
+      </div>
+
+      <div class="fc-cardwrap">
+        <div class="flashcard" id="flashcard">
+          <div class="fc-face fc-front">
+            <div class="fc-label">❓ Question</div>
+            <div class="fc-q" id="fcQuestion">Chargement...</div>
+            <div class="fc-hint">Cliquez ou <span class="key">Espace</span> pour voir la réponse</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-label">✅ Réponse</div>
+            <div class="fc-a" id="fcAnswer">Chargement...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boutons J'ai su / Je n'ai pas su -->
+      <div class="fc-result-btns">
+        <button class="btn icon success" id="btnKnew">✅ J'ai su</button>
+        <button class="btn icon danger-btn" id="btnDidntKnow">❌ Je n'ai pas su</button>
+      </div>
+    </aside>
+
+    <!-- ============ FICHE DE COURS ============ -->
+    <main>
+      <div class="card">
+        <h2>📚 Sommaire</h2>
+        <div class="toc">
+          <a href="#context">Context</a>
+          <a href="#vocabulary">Vocabulary</a>
+          <a href="#causes">Why Users Fail</a>
+          <a href="#responsibility">Platform Responsibility</a>
+          <a href="#solutions">Solutions</a>
+          <a href="#expressions">Expressions</a>
+          <a href="#conclusion">Conclusion</a>
+        </div>
+      </div>
+
+      <section class="card" id="context">
+        <div class="copybar"><button class="btn ghost" data-copy="#context">📋 Copier</button></div>
+        <h2>1️⃣ General Context</h2>
+        
+        <div class="callout">
+          <p><strong>English:</strong> Password security is one of the most widespread and persistent cybersecurity problems in the world. Every year, billions of accounts are compromised due to weak, predictable, or reused passwords. Despite years of cybersecurity education, the most common passwords still include "123456", "password", and "qwerty".</p>
+          <p class="muted"><strong>Français:</strong> La sécurité des mots de passe est l'un des problèmes de cybersécurité les plus répandus. Chaque année, des milliards de comptes sont piratés à cause de mots de passe faibles, prévisibles ou réutilisés.</p>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Main argument:</strong> The text argues that it is wrong to blame users alone. Password insecurity is caused by systemic, structural, psychological, and design-related factors.</p>
+          <p class="muted"><strong>Argument principal:</strong> Il est injuste de blâmer uniquement les utilisateurs. L'insécurité vient de facteurs systémiques, structurels et psychologiques.</p>
+        </div>
+      </section>
+
+      <section class="card" id="vocabulary">
+        <div class="copybar"><button class="btn ghost" data-copy="#vocabulary">📋 Copier</button></div>
+        <h2>2️⃣ Key Vocabulary</h2>
+        
+        <div class="callout points">
+          <table style="width:100%; border-collapse: collapse;">
+            <thead>
+              <tr>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">English</th>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Definition</th>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Français</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:8px"><strong>Password</strong></td><td style="padding:8px">Secret string to access an account</td><td style="padding:8px">Mot de passe</td></tr>
+              <tr><td style="padding:8px"><strong>Passphrase</strong></td><td style="padding:8px">Long password made of several words</td><td style="padding:8px">Phrase de passe</td></tr>
+              <tr><td style="padding:8px"><strong>Cognitive overload</strong></td><td style="padding:8px">Brain has too much to process</td><td style="padding:8px">Surcharge cognitive</td></tr>
+              <tr><td style="padding:8px"><strong>Password fatigue</strong></td><td style="padding:8px">Exhaustion from managing passwords</td><td style="padding:8px">Fatigue des mots de passe</td></tr>
+              <tr><td style="padding:8px"><strong>Blocklist</strong></td><td style="padding:8px">List of forbidden weak passwords</td><td style="padding:8px">Liste noire</td></tr>
+              <tr><td style="padding:8px"><strong>Strength meter</strong></td><td style="padding:8px">Visual indicator of password strength</td><td style="padding:8px">Jauge de robustesse</td></tr>
+              <tr><td style="padding:8px"><strong>Password manager</strong></td><td style="padding:8px">Software storing secure passwords</td><td style="padding:8px">Gestionnaire de mots de passe</td></tr>
+              <tr><td style="padding:8px"><strong>MFA / 2FA</strong></td><td style="padding:8px">Multi-Factor Authentication</td><td style="padding:8px">Authentification multi-facteurs</td></tr>
+              <tr><td style="padding:8px"><strong>Credential stuffing</strong></td><td style="padding:8px">Attack using stolen passwords</td><td style="padding:8px">Bourrage d'identifiants</td></tr>
+              <tr><td style="padding:8px"><strong>Data breach</strong></td><td style="padding:8px">When hackers steal user data</td><td style="padding:8px">Fuite de données</td></tr>
+              <tr><td style="padding:8px"><strong>Security theatre</strong></td><td style="padding:8px">Measures that look effective but aren't</td><td style="padding:8px">Théâtre sécuritaire</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="causes">
+        <div class="copybar"><button class="btn ghost" data-copy="#causes">📋 Copier</button></div>
+        <h2>3️⃣ Why Do Users Create Weak Passwords?</h2>
+        
+        <h3>1. Cognitive Limitations</h3>
+        <div class="callout">
+          <p><strong>English:</strong> Humans cannot remember long, complex, unique passwords for 50+ accounts. The average person has 90 digital accounts — memorizing 90 unique passwords is impossible.</p>
+          <p class="muted"><strong>Français:</strong> Les humains ne peuvent pas mémoriser des dizaines de mots de passe complexes. Une personne moyenne a 90 comptes numériques.</p>
+        </div>
+
+        <h3>2. The Complexity Fallacy</h3>
+        <div class="callout ex">
+          <p><strong>English:</strong> Websites force users to include symbols, upper-case letters, numbers... But research shows this makes passwords worse! Users adopt predictable modifications:</p>
+          <ul>
+            <li>"Password" → "Password1!"</li>
+            <li>"Paris2023" → "Paris2023!"</li>
+          </ul>
+          <p class="muted"><strong>Français:</strong> Les sites imposent des règles absurdes qui aggravent la situation : les gens adoptent des transformations prévisibles.</p>
+        </div>
+
+        <h3>3. Password Fatigue</h3>
+        <div class="callout">
+          <p><strong>English:</strong> People have accounts everywhere (bank, work, social media, shopping...). This leads to shortcuts: reusing the same password or using simple variations.</p>
+          <p class="muted"><strong>Français:</strong> Les gens ont des comptes partout, ce qui mène à la réutilisation des mêmes mots de passe.</p>
+        </div>
+
+        <h3>4. Blaming Users is Counterproductive</h3>
+        <div class="callout danger">
+          <p><strong>English:</strong> Shaming people does not change behaviour. It creates anxiety, avoidance, and frustration. It ignores psychological limitations.</p>
+          <p class="muted"><strong>Français:</strong> Blâmer les utilisateurs est inutile. Cela crée de l'anxiété et ignore les limites psychologiques.</p>
+        </div>
+      </section>
+
+      <section class="card" id="responsibility">
+        <div class="copybar"><button class="btn ghost" data-copy="#responsibility">📋 Copier</button></div>
+        <h2>4️⃣ Platform Responsibility</h2>
+        
+        <div class="callout points">
+          <p><strong>How websites contribute to insecurity:</strong></p>
+          <table style="width:100%; border-collapse: collapse;">
+            <thead>
+              <tr>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Problem</th>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Explanation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:8px">Allowing weak passwords</td><td style="padding:8px">Many platforms still accept "123456"</td></tr>
+              <tr><td style="padding:8px">Poor design choices</td><td style="padding:8px">Complex rules that don't improve security</td></tr>
+              <tr><td style="padding:8px">Blocking helpful tools</td><td style="padding:8px">Some sites prevent copy/paste</td></tr>
+              <tr><td style="padding:8px">Lack of guidance</td><td style="padding:8px">No strength meters or examples</td></tr>
+              <tr><td style="padding:8px">No breach checking</td><td style="padding:8px">Sites don't warn if password was leaked</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Key insight:</strong> Insecure systems produce insecure behaviour.</p>
+          <p class="muted">Les systèmes non sécurisés produisent des comportements non sécurisés.</p>
+        </div>
+      </section>
+
+      <section class="card" id="solutions">
+        <div class="copybar"><button class="btn ghost" data-copy="#solutions">📋 Copier</button></div>
+        <h2>5️⃣ Solutions — What Platforms Should Do</h2>
+        
+        <h3>✅ Blocklists</h3>
+        <div class="callout">
+          <p>Block common passwords: "123456", "password", "qwerty", names, keyboard patterns, and passwords from breach databases.</p>
+        </div>
+
+        <h3>✅ Strength Meters</h3>
+        <div class="callout ex">
+          <p>Real-time visual indicators that guide users to create stronger passwords.</p>
+        </div>
+
+        <h3>✅ Password Managers</h3>
+        <div class="callout">
+          <p>Allow copy/paste, auto-fill, and browser password managers. Blocking these pushes users toward bad behaviours.</p>
+        </div>
+
+        <h3>✅ Passphrases</h3>
+        <div class="callout ex">
+          <p><strong>Best practice:</strong> Long passphrases like "correct horse battery staple" (famous XKCD example). Long, easy to remember, very secure.</p>
+        </div>
+
+        <h3>✅ Multi-Factor Authentication (MFA)</h3>
+        <div class="callout">
+          <p>MFA should be default on sensitive platforms. Authentication apps are more secure than SMS.</p>
+        </div>
+      </section>
+
+      <section class="card" id="expressions">
+        <div class="copybar"><button class="btn ghost" data-copy="#expressions">📋 Copier</button></div>
+        <h2>6️⃣ Useful Expressions for Essays</h2>
+        
+        <h3>Connectors</h3>
+        <div class="callout points">
+          <table style="width:100%; border-collapse: collapse;">
+            <tbody>
+              <tr><td style="padding:8px"><strong>Cause/Effect:</strong></td><td style="padding:8px">because, since, as a result, therefore</td></tr>
+              <tr><td style="padding:8px"><strong>Opposition:</strong></td><td style="padding:8px">however, whereas, although, despite</td></tr>
+              <tr><td style="padding:8px"><strong>Addition:</strong></td><td style="padding:8px">moreover, furthermore, in addition</td></tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <h3>Key Sentences</h3>
+        <div class="callout">
+          <ul>
+            <li>Weak passwords are often treated as individual failures.</li>
+            <li>Research shows this issue is structural, not personal.</li>
+            <li>Users face cognitive overload and unclear guidelines.</li>
+            <li>Platforms should enforce blocklists and encourage passphrases.</li>
+            <li>Security must be a shared responsibility.</li>
+          </ul>
+        </div>
+        
+        <div class="callout ex">
+          <p><strong>🇫🇷 Traductions:</strong></p>
+          <ul>
+            <li>Les mots de passe faibles sont souvent vus comme des échecs individuels.</li>
+            <li>Les recherches montrent que ce problème est structurel.</li>
+            <li>Les utilisateurs subissent une surcharge cognitive.</li>
+            <li>Les plateformes doivent bloquer les mauvais mots de passe.</li>
+            <li>La sécurité doit être une responsabilité partagée.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card" id="conclusion">
+        <div class="copybar"><button class="btn ghost" data-copy="#conclusion">📋 Copier</button></div>
+        <h2>7️⃣ Conclusion & Key Takeaways</h2>
+        
+        <div class="callout">
+          <p><strong>English:</strong></p>
+          <ul>
+            <li>Weak passwords are a <em>systemic</em> problem, not laziness</li>
+            <li>Users have real cognitive and psychological limitations</li>
+            <li>Complexity rules often make security <em>worse</em></li>
+            <li>Platforms must guide users with better design</li>
+            <li>Blocklists, strength meters, and MFA are essential</li>
+            <li>Passphrases are more secure and easier to remember</li>
+            <li>Security is a <mark>shared responsibility</mark></li>
+          </ul>
+        </div>
+        
+        <div class="callout ex">
+          <p><strong>🇫🇷 Français:</strong></p>
+          <ul>
+            <li>Les mots de passe faibles sont un problème <em>systémique</em></li>
+            <li>Les utilisateurs ont de vraies limites cognitives</li>
+            <li>Les règles de complexité aggravent souvent la sécurité</li>
+            <li>Les plateformes doivent guider les utilisateurs</li>
+            <li>Blocklists, jauges de robustesse et 2FA sont essentiels</li>
+            <li>Les passphrases sont plus sécurisées</li>
+            <li>La sécurité est une <mark>responsabilité partagée</mark></li>
+          </ul>
+        </div>
+        
+        <div class="callout points">
+          <p><strong>🎯 Key sentence:</strong></p>
+          <p>"Security must be <strong>designed</strong>, not <strong>demanded</strong> from individuals."</p>
+          <p class="muted">"La sécurité doit être <strong>conçue</strong>, pas <strong>exigée</strong> des individus."</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  // Theme toggle
+  $('#toggleTheme').addEventListener('click', () => {
+    const body = document.body;
+    body.setAttribute('data-theme', body.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+  });
+
+  // Print
+  $('#btnPrint').addEventListener('click', () => window.print());
+
+  // Scroll to flashcards
+  $('#btnScrollFC').addEventListener('click', () => {
+    $('#flashcards').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // Copy buttons
+  $$('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const el = document.querySelector(btn.getAttribute('data-copy'));
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.innerText.trim());
+        btn.textContent = '✅ Copié !';
+        setTimeout(() => btn.textContent = '📋 Copier', 1500);
+      } catch (e) {
+        btn.textContent = '❌ Erreur';
+        setTimeout(() => btn.textContent = '📋 Copier', 1500);
+      }
+    });
+  });
+
+  /* =============================
+     FLASHCARDS DATA
+     ============================= */
+  const CARDS = [
+    { q: "What is the main argument of the article?", a: "We should stop blaming users for weak passwords — platforms are also responsible.\n\n🇫🇷 Il faut arrêter de blâmer les utilisateurs — les plateformes sont aussi responsables." },
+    { q: "What is 'cognitive overload'?", a: "When the brain has too much information to process.\n\n🇫🇷 Quand le cerveau a trop d'informations à traiter." },
+    { q: "What is 'password fatigue'?", a: "Exhaustion from managing too many passwords.\n\n🇫🇷 Épuisement lié à la gestion de trop de mots de passe." },
+    { q: "Why do complex password rules often fail?", a: "They push users to adopt predictable patterns like 'Password1!'.\n\n🇫🇷 Elles poussent à adopter des schémas prévisibles." },
+    { q: "What is 'security theatre'?", a: "Security measures that look effective but don't actually improve security.\n\n🇫🇷 Mesures qui semblent efficaces mais ne le sont pas." },
+    { q: "What is a 'passphrase'?", a: "A long password made of several words, easier to remember and more secure.\n\n🇫🇷 Un mot de passe long composé de plusieurs mots." },
+    { q: "Give the famous XKCD passphrase example.", a: "'correct horse battery staple'\n\n🇫🇷 4 mots aléatoires faciles à retenir, très sécurisés." },
+    { q: "What is a 'blocklist'?", a: "A list of forbidden weak passwords that websites should block.\n\n🇫🇷 Une liste de mots de passe faibles interdits." },
+    { q: "What is a 'strength meter'?", a: "A visual indicator showing how strong a password is.\n\n🇫🇷 Un indicateur visuel de la robustesse du mot de passe." },
+    { q: "What is a 'password manager'?", a: "Software that stores and generates secure passwords.\n\n🇫🇷 Logiciel qui stocke et génère des mots de passe sécurisés." },
+    { q: "What does MFA / 2FA stand for?", a: "Multi-Factor Authentication / Two-Factor Authentication.\n\n🇫🇷 Authentification multi-facteurs / à deux facteurs." },
+    { q: "Why is MFA important?", a: "It adds an extra security layer beyond the password.\n\n🇫🇷 Elle ajoute une couche de sécurité supplémentaire." },
+    { q: "What is 'credential stuffing'?", a: "An attack using stolen passwords to try logging into multiple sites.\n\n🇫🇷 Attaque utilisant des mots de passe volés sur plusieurs sites." },
+    { q: "What is a 'data breach'?", a: "When hackers steal user data from a company.\n\n🇫🇷 Quand des hackers volent des données d'une entreprise." },
+    { q: "How many accounts does an average person have?", a: "About 90 digital accounts.\n\n🇫🇷 Environ 90 comptes numériques." },
+    { q: "Why is blaming users ineffective?", a: "It ignores cognitive limitations and creates anxiety instead of improvement.\n\n🇫🇷 Cela ignore les limites cognitives et crée de l'anxiété." },
+    { q: "What is 'shared responsibility'?", a: "Both users AND platforms must work together to ensure security.\n\n🇫🇷 Utilisateurs ET plateformes doivent travailler ensemble." },
+    { q: "Why do people reuse passwords?", a: "Because memorizing unique passwords for 90+ accounts is impossible.\n\n🇫🇷 Mémoriser des mots de passe uniques pour 90+ comptes est impossible." },
+    { q: "What should websites do instead of blaming users?", a: "Implement blocklists, strength meters, allow password managers, enable MFA.\n\n🇫🇷 Mettre en place blocklists, jauges, gestionnaires, 2FA." },
+    { q: "What is the 'complexity fallacy'?", a: "The false belief that complex rules (symbols, capitals) make passwords more secure.\n\n🇫🇷 Fausse croyance que les règles complexes rendent plus sûr." },
+    { q: "Why are authentication apps better than SMS?", a: "SMS can be intercepted; apps are more secure.\n\n🇫🇷 Les SMS peuvent être interceptés ; les apps sont plus sûres." },
+    { q: "What happens when sites block copy/paste?", a: "It discourages password managers and pushes users toward weaker passwords.\n\n🇫🇷 Cela décourage les gestionnaires et pousse vers des mots de passe faibles." },
+    { q: "What is the main conclusion?", a: "Security must be designed into systems, not demanded from individuals.\n\n🇫🇷 La sécurité doit être conçue, pas exigée des individus." },
+    { q: "Translate: 'blame'", a: "Accuser, blâmer.\n\n🇬🇧 To hold someone responsible for something bad." },
+    { q: "Translate: 'enforce'", a: "Imposer, appliquer.\n\n🇬🇧 To make sure a rule is followed." },
+    { q: "Translate: 'guidance'", a: "Recommandation, orientation.\n\n🇬🇧 Advice or instructions on how to do something." },
+    { q: "Translate: 'vulnerability'", a: "Vulnérabilité.\n\n🇬🇧 A weakness that can be exploited." },
+    { q: "Translate: 'predictable'", a: "Prévisible.\n\n🇬🇧 Easy to guess or expect." },
+    { q: "What are predictable password patterns?", a: "Adding '1!' at the end, using seasons + year, capitalizing first letter.\n\n🇫🇷 Ajouter '1!' à la fin, utiliser saison + année, majuscule au début." },
+    { q: "Complete: 'Security must be ___, not demanded.'", a: "'Security must be DESIGNED, not demanded.'\n\n🇫🇷 'La sécurité doit être CONÇUE, pas exigée.'" },
+    { q: "Problem with forcing password changes every 90 days?", a: "Users create predictable variations: 'Spring2023' → 'Summer2023'.\n\n🇫🇷 Les utilisateurs créent des variations prévisibles." },
+    { q: "Why are passphrases better than complex short passwords?", a: "They are longer (more secure) and easier to remember.\n\n🇫🇷 Plus longues (plus sûres) et plus faciles à retenir." },
+    { q: "What should sites check passwords against?", a: "Databases of previously leaked credentials.\n\n🇫🇷 Bases de données de mots de passe précédemment fuités." },
+    { q: "Most common weak passwords?", a: "'123456', 'password', 'qwerty', simple sequences.\n\n🇫🇷 '123456', 'password', 'qwerty', séquences simples." },
+    { q: "Why is 'user behaviour' important?", a: "Because insecure systems lead to insecure user behaviour.\n\n🇫🇷 Les systèmes non sécurisés entraînent des comportements non sécurisés." },
+    { q: "What does 'security by design' mean?", a: "Building security features into systems from the start.\n\n🇫🇷 Intégrer la sécurité dans les systèmes dès leur conception." },
+    { q: "Translate: 'convenience'", a: "Facilité, commodité.\n\n🇬🇧 Ease of use; what is easy and comfortable." },
+    { q: "Relationship between convenience and security?", a: "Users choose convenience over security when systems are poorly designed.\n\n🇫🇷 Les utilisateurs choisissent la facilité quand les systèmes sont mal conçus." },
+    { q: "How can platforms 'guide' users?", a: "With strength meters, clear examples, and real-time feedback.\n\n🇫🇷 Avec des jauges, des exemples clairs et un retour en temps réel." },
+    { q: "Key message for essay writing?", a: "Password insecurity is structural; solutions require platform changes, not just user education.\n\n🇫🇷 L'insécurité est structurelle ; les solutions nécessitent des changements de plateformes." }
+  ];
+
+  let currentIndex = 0;
+  let cardOrder = CARDS.map((_, i) => i);
+  let isFlipped = false;
+  let goodCount = 0;
+  let badCount = 0;
+
+  const flashcard = $('#flashcard');
+  const fcQuestion = $('#fcQuestion');
+  const fcAnswer = $('#fcAnswer');
+  const fcIndex = $('#fcIndex');
+  const fcTotal = $('#fcTotal');
+  const fcBar = $('#fcBar');
+  const fcGood = $('#fcGood');
+  const fcBad = $('#fcBad');
+
+  fcTotal.textContent = CARDS.length;
+
+  function updateCard() {
+    const card = CARDS[cardOrder[currentIndex]];
+    fcQuestion.textContent = card.q;
+    fcAnswer.textContent = card.a;
+    fcIndex.textContent = currentIndex + 1;
+    fcBar.style.width = ((currentIndex + 1) / CARDS.length * 100) + '%';
+    
+    // Reset flip state
+    isFlipped = false;
+    flashcard.classList.remove('flipped');
+  }
+
+  function updateScore() {
+    fcGood.textContent = goodCount;
+    fcBad.textContent = badCount;
+  }
+
+  function flipCard() {
+    isFlipped = !isFlipped;
+    if (isFlipped) {
+      flashcard.classList.add('flipped');
+    } else {
+      flashcard.classList.remove('flipped');
+    }
+  }
+
+  function nextCard() {
+    currentIndex = (currentIndex + 1) % CARDS.length;
+    updateCard();
+  }
+
+  function prevCard() {
+    currentIndex = (currentIndex - 1 + CARDS.length) % CARDS.length;
+    updateCard();
+  }
+
+  function shuffleCards() {
+    for (let i = cardOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cardOrder[i], cardOrder[j]] = [cardOrder[j], cardOrder[i]];
+    }
+    currentIndex = 0;
+    updateCard();
+  }
+
+  function resetCards() {
+    cardOrder = CARDS.map((_, i) => i);
+    currentIndex = 0;
+    goodCount = 0;
+    badCount = 0;
+    updateCard();
+    updateScore();
+  }
+
+  function speakText() {
+    const text = isFlipped ? CARDS[cardOrder[currentIndex]].a : CARDS[cardOrder[currentIndex]].q;
+    const englishText = text.split('\n\n')[0];
+    
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(englishText);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.9;
+      window.speechSynthesis.speak(utterance);
+    }
+  }
+
+  function markKnew() {
+    goodCount++;
+    updateScore();
+    nextCard();
+  }
+
+  function markDidntKnow() {
+    badCount++;
+    updateScore();
+    nextCard();
+  }
+
+  // Event listeners
+  flashcard.addEventListener('click', flipCard);
+  $('#btnFlip').addEventListener('click', flipCard);
+  $('#btnNext').addEventListener('click', nextCard);
+  $('#btnPrev').addEventListener('click', prevCard);
+  $('#btnShuffle').addEventListener('click', shuffleCards);
+  $('#btnReset').addEventListener('click', resetCards);
+  $('#btnSpeak').addEventListener('click', speakText);
+  $('#btnKnew').addEventListener('click', markKnew);
+  $('#btnDidntKnow').addEventListener('click', markDidntKnow);
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    
+    switch(e.code) {
+      case 'Space':
+        e.preventDefault();
+        flipCard();
+        break;
+      case 'ArrowRight':
+        e.preventDefault();
+        nextCard();
+        break;
+      case 'ArrowLeft':
+        e.preventDefault();
+        prevCard();
+        break;
+      case 'KeyG': // G pour "Good" / J'ai su
+        e.preventDefault();
+        markKnew();
+        break;
+      case 'KeyB': // B pour "Bad" / Je n'ai pas su
+        e.preventDefault();
+        markDidntKnow();
+        break;
+    }
+  });
+
+  // Init
+  updateCard();
+  updateScore();
+})();
+</script>
+</body>
+</html>
